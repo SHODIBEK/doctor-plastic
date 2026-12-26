@@ -1,5 +1,6 @@
 //- Заголовок внутренней страницы: крошки + h1 + графика.
 //- Данные: pageHead = { crumbs, title, accent, modifier, woman, circle }. Картинки — первый экран, поэтому без lazy
+//- graphic: false — шапка без графики
 //- Без accent выводятся только крошки (h1 тогда в контенте страницы)
 -
 	const headWoman = pageHead.woman || { desktop: 'page-head/woman', desktopWidth: 1024, desktopHeight: 1024, mobile: 'page-head/woman-mobile', mobileWidth: 350, mobileHeight: 350 }
@@ -7,7 +8,7 @@
 	const headCircleSrc = `${baseDir}images/content/${pageHead.circle || 'page-head/circle'}`
 
 section.page-head(class=pageHead.modifier ? `page-head--${pageHead.modifier}` : null)
-	if pageHead.accent
+	if pageHead.accent && pageHead.graphic !== false
 		.page-head__graphic(aria-hidden="true")
 			img.page-head__ellipse(src=`${baseDir}images/content/page-head/ellipse.svg` width="405" height="405" alt="" loading="lazy" decoding="async")
 			img.page-head__circle(src=`${headCircleSrc}.webp` srcset=`${headCircleSrc}@2x.webp 2x` width="403" height="403" alt="" loading="lazy" decoding="async")

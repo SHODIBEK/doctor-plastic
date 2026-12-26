@@ -29,7 +29,7 @@ header.header(data-header)
 							a.header__menu-link(href=item.href)= item.title
 			//- Подвал мобильного меню: поиск
 			.header__nav-footer
-				form.header__search-form(action="/" method="get" role="search")
+				form.header__search-form(action="./search.html" method="get" role="search")
 					input.header__search-input(type="search" name="s" placeholder="Поиск по сайту" aria-label="Поиск по сайту")
 					button.header__search-submit(type="submit" aria-label="Найти")
 						+svg('search').header__search-icon

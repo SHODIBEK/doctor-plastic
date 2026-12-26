@@ -1,0 +1,295 @@
+// Поиск по сайту: строка запроса, результаты, пагинация
+.search {
+	&__form {
+		display: flex;
+		gap: 10px;
+
+		@include laptop {
+			gap: 20px;
+		}
+	}
+
+	&__field {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__input {
+		appearance: none;
+		padding: 0 38px 0 14px;
+		font-weight: 500;
+		font-size: 20px;
+
+		// Свой крестик вместо браузерного
+		&::-webkit-search-cancel-button {
+			display: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--dp-color-action-primary);
+			outline-offset: 2px;
+		}
+
+		@include placeholder {
+			color: var(--dp-color-text-secondary);
+		}
+
+		@include laptop {
+			padding: 0 59px 0 24px;
+			font-size: 24px;
+		}
+	}
+
+	&__clear {
+		position: absolute;
+		right: 0;
+		top: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 100%;
+		color: #292d32;
+		transition: color $duration-normal;
+
+		&[hidden] {
+			display: none;
+		}
+
+		@include hover {
+			color: var(--dp-color-action-primary);
+		}
+
+		@include laptop {
+			width: 64px;
+		}
+	}
+
+	&__clear-icon {
+		width: 20px;
+		height: 20px;
+
+		@include laptop {
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	// На мобильном — квадратная кнопка с лупой, на десктопе — с текстом
+	&__submit {
+		flex-shrink: 0;
+		padding: 0;
+		width: 60px;
+		height: 60px;
+
+		@include laptop {
+			width: 202px;
+			height: 72px;
+		}
+	}
+
+	&__submit-icon {
+		width: 28px;
+		height: 28px;
+		fill: none;
+
+		@include laptop {
+			display: none;
+		}
+	}
+
+	&__submit-text {
+		display: none;
+
+		@include laptop {
+			display: block;
+		}
+	}
+
+	// Подсказка при пустом запросе — только на мобильном
+	&__hint {
+		margin: 22px 0 0;
+		font-size: 16px;
+		line-height: 22px;
+		color: var(--dp-color-text-secondary);
+
+		@include laptop {
+			display: none;
+		}
+	}
+
+	&__empty {
+		margin-top: 22px;
+
+		@include laptop {
+			margin-top: 30px;
+		}
+	}
+
+	&__empty-title {
+		margin: 0;
+		font-weight: 500;
+		font-size: 18px;
+		line-height: 24px;
+		color: var(--dp-color-text);
+
+		@include laptop {
+			font-size: 20px;
+			line-height: 26px;
+		}
+	}
+
+	&__empty-text {
+		margin: 8px 0 0;
+		font-size: 15px;
+		line-height: 20px;
+		color: var(--dp-color-text-secondary);
+
+		@include laptop {
+			margin-top: 12px;
+			font-size: 16px;
+			line-height: 22px;
+		}
+	}
+
+	&__br {
+		@include tablet {
+			display: none;
+		}
+	}
+
+	&__count {
+		margin: 20px 0 0;
+		font-size: 14px;
+		line-height: 20px;
+		color: var(--dp-color-text-secondary);
+
+		@include laptop {
+			margin-top: 30px;
+			font-size: 16px;
+			line-height: 22px;
+		}
+	}
+
+	&__list {
+		margin-top: 6px;
+
+		@include laptop {
+			margin-top: 8px;
+		}
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		border-bottom: 1px solid var(--dp-color-line-soft);
+		padding: 12px 0;
+		color: var(--dp-color-text);
+		gap: 12px;
+
+		@include hover {
+			.search__title {
+				color: var(--dp-color-action-primary);
+			}
+
+			.search__arrow {
+				box-shadow: none;
+				color: $color-white;
+				background-color: var(--dp-color-action-primary);
+			}
+		}
+
+		@include laptop {
+			padding: 14px 0;
+			gap: 24px;
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+		gap: 3px;
+
+		@include laptop {
+			flex-direction: row;
+			align-items: center;
+			gap: 24px;
+		}
+	}
+
+	&__title {
+		font-size: 16px;
+		line-height: 22px;
+		transition: color $duration-normal;
+
+		@include laptop {
+			flex: 1;
+			min-width: 0;
+			font-size: 20px;
+			line-height: 26px;
+		}
+	}
+
+	&__section {
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--dp-color-text-secondary);
+
+		@include laptop {
+			flex-shrink: 0;
+			font-size: 15px;
+			line-height: 20px;
+		}
+	}
+
+	// Обводка тоньше 1px по макету, border её округляет
+	&__arrow {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		width: 38px;
+		height: 38px;
+		box-shadow: inset 0 0 0 0.76px currentColor;
+		transition: color $duration-normal, background-color $duration-normal;
+
+		@include laptop {
+			width: 46px;
+			height: 46px;
+			box-shadow: inset 0 0 0 0.64px currentColor;
+		}
+	}
+
+	&__arrow-icon {
+		width: 8.5px;
+		height: 8.5px;
+		fill: none;
+		stroke-width: 1.35;
+
+		@include laptop {
+			width: 8px;
+			height: 8px;
+			stroke-width: 1.6;
+		}
+	}
+
+	// Без результатов поля панели на мобильном больше: 28 и 36 вместо 20, высота не меньше 220
+	&:has(&__results.is-hidden) {
+		@include below-laptop {
+			padding: 8px 0 16px;
+			min-height: 180px;
+		}
+	}
+
+	&__pagination {
+		margin-top: 20px;
+
+		@include laptop {
+			margin-top: 30px;
+		}
+	}
+}

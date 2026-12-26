@@ -1,0 +1,19 @@
+extends pug/layout
+
+append vars
+	- title = 'Поиск по сайту клиники пластической хирургии «Доктор Пластик»'
+	- meta.description = meta.ogDescription = meta.twitterDescription = 'Поиск по сайту клиники «Доктор Пластик»: услуги, цены, врачи, статьи блога и публикации в СМИ о пластической хирургии.'
+	- meta.ogTitle = meta.twitterTitle = title
+	-
+		const pageHead = {
+			modifier: 'search',
+			crumbs: [{ title: 'Главная', href: './home.html' }, { title: 'Поиск' }],
+			accent: 'Поиск',
+			title: 'по сайту',
+			graphic: false,
+		}
+
+block main
+	include pug/sections/page-head
+	.panel.panel--search
+		include pug/sections/search

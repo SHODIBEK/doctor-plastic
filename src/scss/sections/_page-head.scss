@@ -407,6 +407,37 @@
 		max-width: none;
 	}
 
+	// Шапка поиска: без графики, заголовок в одну строку
+	&--search &__container {
+		gap: 32px;
+
+		@include laptop {
+			gap: 40px;
+		}
+	}
+
+	&--search &__title {
+		display: block;
+		min-height: 0;
+		max-width: none;
+	}
+
+	// В макете градиент растянут на весь заголовок: 291px и 698px
+	&--search &__title-accent {
+		background-image:
+			linear-gradient(
+				42.1deg,
+				var(--dp-color-action-primary) 0%,
+				var(--dp-color-action-secondary) 35.873%,
+				var(--dp-color-action-primary) 76.497%
+			);
+		background-size: 291px 100%;
+
+		@include laptop {
+			background-size: 698px 100%;
+		}
+	}
+
 	// Шапка врача: бирюзовый круг за вырезанным фото, ФИО, должность, видео-визитка
 	&--doctor {
 		--btn-notch: var(--dp-color-surface-canvas);

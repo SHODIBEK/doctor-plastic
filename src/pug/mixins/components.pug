@@ -158,15 +158,15 @@ mixin breadcrumbs(items)
 					if index < items.length - 1
 						+svg('chevron-down').breadcrumbs__separator
 
-//- Пагинация. Страницы с desktop: true скрыты на мобильных
+//- Пагинация. Страницы с desktop: true скрыты на мобильных, с mobile: true — на десктопе. prevDisabled — первая страница
 //- @demo +pagination({ current: 1, pages: ['1', '2', { page: '3', desktop: true }, '...', '40'] })
 mixin pagination(data)
 	nav.pagination(aria-label="Пагинация")&attributes(attributes)
-		+btnRound('prev', 'Предыдущая страница').pagination__btn
+		+btnRound('prev', 'Предыдущая страница').pagination__btn(disabled=data.prevDisabled)
 		ul.pagination__list
 			each entry in data.pages
 				- const page = typeof entry === 'object' ? entry.page : entry
-				li.pagination__item(class=entry.desktop ? 'pagination__item--desktop' : null)
+				li.pagination__item(class=entry.desktop ? 'pagination__item--desktop' : entry.mobile ? 'pagination__item--mobile' : null)
 					if page === '...'
 						span.pagination__link ...
 					else

@@ -1,0 +1,50 @@
+//- Поиск по сайту: строка запроса, список найденных страниц, пагинация (цикл WP: результаты поиска)
+//- Состояния переключаются классом is-hidden: .search__results, .search__empty, .search__hint
+//- { title, section, href }
+-
+	const searchQuery = 'подтяжка груди'
+	const searchResults = [
+		{ title: 'Хирургическая подтяжка груди (мастопексия)', section: 'Услуги', href: './service.html' },
+		{ title: 'Подтяжка груди без имплантов', section: 'Услуги', href: './service.html' },
+		{ title: 'Подтяжка груди с имплантами', section: 'Услуги', href: './service.html' },
+		{ title: 'Подтяжка груди после родов', section: 'Услуги', href: './service.html' },
+		{ title: 'Вертикальная подтяжка груди', section: 'Услуги', href: './service.html' },
+		{ title: 'Периареолярная подтяжка груди', section: 'Услуги', href: './service.html' },
+		{ title: 'Якорная (Т-образная) подтяжка груди', section: 'Услуги', href: './service.html' },
+		{ title: 'Уменьшение и подтяжка груди (редукционная мастопексия)', section: 'Услуги', href: './service.html' },
+		{ title: 'Подтяжка груди без имплантов: плюсы и минусы нового тренда', section: 'СМИ о нас', href: './article.html' },
+		{ title: 'Юлия, 32 года. Подтяжка груди', section: 'Блог', href: './article.html' },
+	]
+
+section.search(data-search)
+	.container
+		h2.visually-hidden Результаты поиска
+		form.search__form(action="./search.html" method="get" role="search")
+			.search__field
+				input.field.search__input(type="search" name="s" value=searchQuery placeholder="Введите запрос" aria-label="Поиск по сайту" data-search-input)
+				button.search__clear(type="button" aria-label="Очистить запрос" data-search-clear)
+					+svg('close').search__clear-icon
+			button.btn.search__submit(type="submit" aria-label="Найти")
+				+svg('search').search__submit-icon
+				span.search__submit-text Найти
+		//- Пустой запрос (после крестика): подсказка, на десктопе не показывается
+		p.search__hint.is-hidden(data-search-hint) Можно искать по названию услуги или&nbsp;фамилии врача.
+		//- Ничего не найдено: снять is-hidden здесь и поставить на .search__results
+		.search__empty.is-hidden(data-search-empty)
+			p.search__empty-title Ничего не найдено
+			p.search__empty-text
+				| Проверьте написание
+				br.search__br
+				= ' или сократите запрос'
+		.search__results(data-search-results)
+			p.search__count Найдено 56 результатов
+			ul.search__list
+				each result in searchResults
+					li.search__item
+						a.search__link(href=result.href)
+							span.search__body
+								span.search__title= result.title
+								span.search__section= result.section
+							span.search__arrow(aria-hidden="true")
+								+svg('arrow-up-right').search__arrow-icon
+			+pagination({ current: 1, prevDisabled: true, pages: ['1', '2', { page: '3', desktop: true }, { page: '4', desktop: true }, { page: '5', desktop: true }, { page: '...', mobile: true }, '6'] }).search__pagination

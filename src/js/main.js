@@ -20,6 +20,7 @@ import chatPopup from "./modules/chatPopup";
 import cookie from "./modules/cookie";
 import feedback from "./modules/feedback";
 import phoneMask from "./modules/phoneMask";
+import search from "./modules/search";
 
 vhFix();
 actualYear();
@@ -38,4 +39,5 @@ chatPopup.init();
 cookie.init();
 feedback.init();
 phoneMask.init();
+search.init();
 Fancybox.bind("[data-fancybox]");
