@@ -1,0 +1,43 @@
+//- Поиск в шапке: на десктопе открывается по лупе, на мобильном стоит первым в меню бургера
+//- Состояния переключаются классом is-hidden: .header-search__results (подсказки), .header-search__empty (ничего не найдено)
+//- { title, href }
+-
+	const searchHints = [
+		{ title: 'Хирургическая подтяжка груди (мастопексия)', href: './service.html' },
+		{ title: 'Подтяжка груди без имплантов', href: './service.html' },
+		{ title: 'Подтяжка груди с имплантами', href: './service.html' },
+		{ title: 'Подтяжка груди после родов', href: './service.html' },
+		{ title: 'Вертикальная подтяжка груди', href: './service.html' },
+	]
+
+.header-search#header-search(data-header-search)
+	form.header-search__form(action="./search.html" method="get" role="search")
+		.header-search__field
+			button.header-search__submit(type="submit" aria-label="Найти")
+				+svg('search').header-search__submit-icon
+			input.header-search__input(type="search" name="s" placeholder="Поиск по сайту" aria-label="Поиск по сайту" autocomplete="off" data-header-search-input)
+			//- Мобильный: очистить запрос. Десктоп: закрыть поиск
+			button.header-search__cross.header-search__cross--clear(type="button" aria-label="Очистить запрос" hidden data-header-search-clear)
+				+svg('close').header-search__cross-icon
+			button.header-search__cross.header-search__cross--close(type="button" aria-label="Закрыть поиск" data-header-search-close)
+				+svg('close').header-search__cross-icon
+		.header-search__drop
+			//- Подсказки при вводе (цикл WP: первые 5 результатов)
+			.header-search__results.is-hidden(data-header-search-results)
+				ul.header-search__list
+					each hint in searchHints
+						li.header-search__item
+							a.header-search__link(href=hint.href)
+								span.header-search__title= hint.title
+								+svg('arrow-right').header-search__arrow
+				button.header-search__all(type="submit")
+					span.header-search__all-text Все результаты
+					+svg('arrow-right').header-search__arrow.header-search__arrow--all
+					span.header-search__key(aria-hidden="true") Enter ↵
+			//- Нет подсказок
+			.header-search__empty.is-hidden(data-header-search-empty)
+				p.header-search__empty-title Ничего не найдено
+				p.header-search__empty-text
+					| Проверьте написание
+					br.header-search__br
+					= ' или сократите запрос'

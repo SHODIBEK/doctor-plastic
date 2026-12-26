@@ -21,6 +21,7 @@ import cookie from "./modules/cookie";
 import feedback from "./modules/feedback";
 import phoneMask from "./modules/phoneMask";
 import search from "./modules/search";
+import headerSearch from "./modules/headerSearch";
 
 vhFix();
 actualYear();
@@ -40,4 +41,5 @@ cookie.init();
 feedback.init();
 phoneMask.init();
 search.init();
+headerSearch.init();
 Fancybox.bind("[data-fancybox]");

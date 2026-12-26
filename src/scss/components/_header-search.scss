@@ -1,0 +1,284 @@
+// Поиск в шапке. Мобильный: первым в меню бургера, подсказки заменяют пункты меню.
+// Десктоп: панель поверх шапки, открывается по лупе (.header.is-search)
+.header-search {
+	flex-shrink: 0;
+
+	&__form {
+		@include desktop {
+			margin: 0 auto;
+			padding: 0 55px;
+			max-width: 1432px;
+		}
+	}
+
+	&__field {
+		display: flex;
+		align-items: center;
+		border-bottom: 1.5px solid var(--dp-color-line-slate);
+		height: 53.4px;
+		transition: border-color $duration-normal;
+		gap: 10px;
+
+		&:focus-within,
+		&:has(.header-search__input:not(:placeholder-shown)) {
+			border-color: var(--dp-color-action-secondary);
+		}
+
+		@include desktop {
+			margin-left: 184px;
+			border-color: var(--dp-color-action-secondary);
+			width: 726px;
+			height: 57.4px;
+			gap: 14px;
+		}
+	}
+
+	&__submit {
+		display: flex;
+		flex-shrink: 0;
+		color: var(--dp-color-action-secondary);
+	}
+
+	&__submit-icon {
+		width: 24px;
+		height: 24px;
+		fill: none;
+
+		@include desktop {
+			width: 28px;
+			height: 28px;
+		}
+	}
+
+	&__input {
+		appearance: none;
+		flex: 1;
+		outline: none;
+		border: none;
+		border-radius: 0;
+		padding: 0;
+		height: 100%;
+		min-width: 0;
+		font-family: inherit;
+		font-weight: 500;
+		font-size: 20px;
+		line-height: 26px;
+		color: var(--dp-color-action-inverse);
+		caret-color: var(--dp-color-action-secondary);
+		background-color: transparent;
+
+		// Свой крестик вместо браузерного
+		&::-webkit-search-cancel-button {
+			display: none;
+		}
+
+		@include placeholder {
+			color: var(--dp-color-text-soft);
+			opacity: 1;
+		}
+
+		@include desktop {
+			font-size: 24px;
+			line-height: 30px;
+		}
+	}
+
+	&__cross {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		color: var(--dp-color-action-inverse);
+		transition: color $duration-normal;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&--clear {
+			@include desktop {
+				display: none;
+			}
+		}
+
+		&--close {
+			display: none;
+
+			@include desktop {
+				display: flex;
+			}
+		}
+
+		@include hover {
+			color: var(--dp-color-action-secondary);
+		}
+	}
+
+	&__cross-icon {
+		width: 20px;
+		height: 22px;
+	}
+
+	&__drop {
+		@include desktop {
+			margin-left: 184px;
+			width: 726px;
+			min-height: 10px;
+		}
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--dp-color-line-navy);
+		padding: 14px 10px 14px 0;
+		font-size: 16px;
+		line-height: 22px;
+		color: var(--dp-color-action-inverse);
+		transition: color $duration-normal;
+		gap: 10px;
+
+		@include hover {
+			color: var(--dp-color-action-secondary);
+		}
+
+		@include desktop {
+			padding: 16px 20px 16px 0;
+			font-size: 18px;
+			line-height: 26px;
+			gap: 16px;
+		}
+	}
+
+	&__arrow {
+		flex-shrink: 0;
+		width: 18px;
+		height: 18px;
+		color: var(--dp-color-action-secondary);
+		fill: none;
+
+		&--all {
+			@include desktop {
+				display: none;
+			}
+		}
+
+		@include desktop {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	&__all {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 14px 10px 2px 0;
+		width: 100%;
+		font-family: inherit;
+		font-weight: 600;
+		font-size: 16px;
+		line-height: 22px;
+		text-align: left;
+		color: var(--dp-color-action-secondary);
+		transition: color $duration-normal;
+
+		@include hover {
+			color: var(--dp-color-action-inverse);
+		}
+
+		@include desktop {
+			padding: 16px 20px 4px 0;
+			font-size: 18px;
+			line-height: 26px;
+		}
+	}
+
+	// Подсказка про Enter — только на десктопе
+	&__key {
+		display: none;
+
+		@include desktop {
+			display: block;
+			font-weight: 400;
+			font-size: 16px;
+			line-height: 22px;
+			color: var(--dp-color-text-soft);
+		}
+	}
+
+	&__empty {
+		padding-top: 18px;
+
+		@include desktop {
+			padding-top: 24px;
+		}
+	}
+
+	&__empty-title {
+		margin: 0;
+		font-weight: 500;
+		font-size: 17px;
+		line-height: 22px;
+		color: var(--dp-color-action-inverse);
+
+		@include desktop {
+			font-size: 18px;
+			line-height: 26px;
+		}
+	}
+
+	&__empty-text {
+		margin: 6px 0 0;
+		font-size: 15px;
+		line-height: 20px;
+		color: var(--dp-color-text-soft);
+
+		@include desktop {
+			font-size: 16px;
+			line-height: 22px;
+		}
+	}
+
+	&__br {
+		@include tablet {
+			display: none;
+		}
+	}
+
+	// top: 48px полосы над шапкой и 1px её линии
+	@include desktop {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -49px;
+		z-index: 1;
+		border-radius: 0 0 30px 30px;
+		padding: 66px 0 26px;
+		box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+		background-color: var(--dp-color-surface-canvas);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0s 0.3s;
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 48px;
+			height: 1px;
+			background-color: var(--dp-color-line-navy);
+		}
+
+		// Видимость сразу, без перехода: иначе поле не получит фокус
+		.header.is-search & {
+			opacity: 1;
+			visibility: visible;
+			transition: opacity 0.3s ease;
+		}
+	}
+}

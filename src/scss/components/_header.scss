@@ -65,7 +65,10 @@
 		width: 126px;
 		height: 32px;
 
+		// Логотип и телефон остаются видны поверх панели поиска
 		@include desktop {
+			position: relative;
+			z-index: 2;
 			margin-right: 0;
 		}
 	}
@@ -83,7 +86,7 @@
 		display: flex;
 		flex-direction: column;
 		overflow-y: auto;
-		padding: 101px 15px 30px;
+		padding: 93px 15px 30px;
 		background-color: var(--dp-color-surface-canvas);
 		visibility: hidden;
 		opacity: 0;
@@ -117,66 +120,10 @@
 		}
 	}
 
-	&__nav-footer {
-		display: flex;
-		flex-direction: column;
-		margin-top: auto;
-		border-top: 1px solid var(--dp-color-line-dark);
-		padding-top: 30px;
-		gap: 20px;
-		transform: translateY(20px);
-		transition: transform 0.4s ease;
-
-		.header.is-open & {
-			transform: none;
-		}
-
-		@include desktop {
-			display: none;
-		}
-	}
-
-	&__search-form {
-		position: relative;
-	}
-
-	&__search-input {
-		display: block;
-		outline: none;
-		border: 1px solid var(--dp-color-line-dark);
-		border-radius: 15px;
-		padding: 0 60px 0 20px;
-		width: 100%;
-		height: 60px;
-		font-family: inherit;
-		font-size: 16px;
-		color: $color-white;
-		background-color: transparent;
-		transition: border-color $duration-normal;
-
-		&:focus {
-			border-color: var(--dp-color-action-secondary);
-		}
-
-		@include placeholder {
-			color: rgba(255, 255, 255, 0.5);
-		}
-	}
-
-	&__search-submit {
-		position: absolute;
-		right: 0;
-		top: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 60px;
-		height: 60px;
-	}
-
 	&__menu {
 		display: flex;
 		flex-direction: column;
+		margin-top: 16px;
 		transform: translateY(-20px);
 		transition: transform 0.4s ease;
 
@@ -184,11 +131,25 @@
 			transform: none;
 		}
 
+		// Подсказки поиска показываются вместо пунктов меню
+		.header-search:has(.header-search__drop > :not(.is-hidden)) + & {
+			display: none;
+		}
+
 		@include desktop {
 			flex-direction: row;
 			align-items: center;
+			margin-top: 0;
 			transform: none;
 			gap: 40px;
+
+			.header-search:has(.header-search__drop > :not(.is-hidden)) + & {
+				display: flex;
+			}
+
+			.header.is-search & {
+				visibility: hidden;
+			}
 		}
 	}
 
@@ -281,16 +242,44 @@
 		justify-content: flex-end;
 
 		@include desktop {
+			position: relative;
+			z-index: 2;
 			gap: 80px;
 		}
 	}
 
+	// Без перехода visibility: иначе лупа не получит фокус при закрытии поиска
 	&__search {
 		display: none;
 		color: inherit;
+		transition: none;
+
+		.header.is-search & {
+			visibility: hidden;
+		}
 
 		@include desktop {
 			display: flex;
+		}
+	}
+
+	// Затемнение страницы под открытым поиском
+	&__backdrop {
+		display: none;
+
+		@include desktop {
+			position: fixed;
+			display: block;
+			background-color: rgba(19, 25, 35, 0.61);
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.3s ease, visibility 0.3s ease;
+			inset: 0;
+
+			.header.is-search & {
+				opacity: 1;
+				visibility: visible;
+			}
 		}
 	}
 
